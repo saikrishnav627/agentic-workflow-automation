@@ -21,7 +21,8 @@ POLICIES = {
 def _rule_based_plan(request: str) -> list[dict]:
     """Deterministic planner used when no LLM key is configured."""
     text = request.lower()
-    name_match = re.search(r"\bfor ([A-Z][a-z]+(?: [A-Z][a-z]+)?)", request)
+    # Find the person's name after "for", "onboard" or "to" (e.g. "Onboard Ravi Kumar ...")
+    name_match = re.search(r"\b(?:for|[Oo]nboard|to)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)", request)
     name = name_match.group(1) if name_match else "employee"
     steps: list[dict] = []
     if "onboard" in text or "account" in text:
