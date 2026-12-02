@@ -52,7 +52,14 @@ Tests
 pytest -q
 ```
 The tests cover a full end-to-end run, pausing and resuming at a checkpoint, rejected actions, and error codes.
-Live demo
-Runs on Render's free tier from this repo's Dockerfile. Open the URL to get the interactive API docs (`/docs`). The free tier sleeps when idle, so the first request can take up to a minute.
+🚀 Live demo
+https://agentic-workflow-automation-ordw.onrender.com (free hosting: the first visit after a quiet period can take up to a minute to wake up)
+Try it:
+Open the link → POST /workflows → Try it out → paste the request below → Execute:
+```json
+   {"request": "Onboard Ravi Kumar and give admin access to prod"}
+   ```
+The run pauses with `"status": "awaiting_approval"` at the admin-access step. Copy the `run_id`.
+POST /workflows/{run_id}/approve → Try it out → paste the `run_id` → body `{"approved": true, "reviewer": "manager"}` → Execute. The run resumes and finishes with `"status": "completed"`.
 Deploying to AWS
 Build the Docker image, push it to Amazon ECR, and run it on ECS Fargate or App Runner. For multi-instance deployments, replace `MemorySaver` with a persistent checkpointer (Postgres or Redis) so paused runs survive restarts.
