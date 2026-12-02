@@ -18,6 +18,7 @@ def test_high_risk_step_pauses_for_human_approval():
     assert body["status"] == "awaiting_approval"
     assert body["pending_approval"]["tool"] == "grant_access"
     assert "manager approval" in body["pending_approval"]["policy"]
+    assert body["pending_approval"]["args"]["name"] == "Ravi Kumar"
 
     done = client.post(f"/workflows/{body['run_id']}/approve", json={"approved": True, "reviewer": "manager"}).json()
     assert done["status"] == "completed"
