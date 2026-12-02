@@ -4,6 +4,7 @@ from __future__ import annotations
 import uuid
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 from langgraph.types import Command
 from pydantic import BaseModel, Field
 
@@ -55,6 +56,11 @@ def approve(run_id: str, body: Approval):
         raise HTTPException(status_code=409, detail="workflow is not waiting for approval")
     graph.invoke(Command(resume=body.model_dump()), {"configurable": {"thread_id": run_id}})
     return _view(run_id)
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
